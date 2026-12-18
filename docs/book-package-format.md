@@ -315,7 +315,8 @@ Art-Books/
 ```
 
 - `categories[].books[]` 必填：`id`、`title`、`packagePath`、`cover`；推荐填写 `questionCount`、`knowledgePointCount`、`unitCount`、`moduleCount`、`difficultyIndex`、`version`、`knowledgePoints`（标题数组，供书库外展示所含知识点）。
-- App 通过 GitHub API（`/repos/{owner}/{repo}/contents/index.json?ref=...`）读取索引，再按 `packagePath`/`cover` 相对路径解析下载清单、封面与配图；仓库为私有时在设置页配置只读 GitHub Token（Bearer 鉴权，不写入日志）。
+- App 优先通过 GitHub Contents API（`GET /repos/{owner}/{repo}/contents/<path>?ref=<branch>`，`Accept: application/vnd.github.raw+json`）读取索引、书目包、封面与配图，可绕过部分网络对 `raw.githubusercontent.com` 的封锁；raw 链接作为回退。仓库为私有时在设置页配置只读 GitHub Token（`Authorization: Bearer`，仅保存在本机，不写入日志）。
+- 单文件需 ≤1MB（GitHub Contents API 直出原始内容的上限）；大型配图请保持当前压缩规范（单张 ≤400KB），更大文件请改用 ZIP Release 发布。
 - `coverVersion`、`description` 等为可选展示字段；加载失败时保留内置两本默认书目。
 
 ## 8. 发布与导入流程
@@ -328,7 +329,7 @@ Art-Books/
 2. **校验**：脚本会强制校验每题题型、选项数、答案索引、引用小节存在性、难度指数范围、模块合法性、配图 slug 存在性，并输出每本书的单元/小节/知识点/题目/配图统计；有章节无题目或空知识点会告警。
 3. **发布**：将生成目录提交到 `Art-Books`（遵循 GitHub 上传审查规范，不提交本机路径、草稿与临时文件）；更新 `index.json` 的 `updatedAt`、`version`、题量与知识点数量。
 4. **导入**：
-   - 在线书库：设置页「Art-Books 在线书库」或导入面板顶部按钮，一键浏览分类并下载安装/更新；
+   - 在线书库：设置页「Art-Books 在线书库」或导入面板顶部按钮，配置只读 Token 后一键浏览分类并下载安装/更新（书目包、封面与配图均经 GitHub Contents API 下载）；
    - GitHub：仓库根目录、子目录链接、raw 链接、Release ZIP/资产直链；
    - 本地 ZIP/JSON：详见下文。
 5. **更新与保护**：相同 `book.id` 再次导入会替换该书目的目录/知识点/题目/配图，`<book.id>::<question.id>` 不变的题目保留作答进度、错题与收藏；内置书目受保护不可删除、不可被外部包覆盖。
