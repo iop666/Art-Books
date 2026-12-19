@@ -20,11 +20,11 @@ docs/                                       # 书目包规范与知识点提取�
 
 ### 中国美术史（`chinese-art-history`）
 
-- **《中国美术简史》新修订本** — 中央美术学院美术史系中国美术史教研室 编著，中国青年出版社 2010；41 题 / 134 个知识点 / 33 章；包路径 `books/chinese-art-history/cn-art-brief/book-package.json`
+- **《中国美术简史》新修订本** — 中央美术学院美术史系中国美术史教研室 编著，中国青年出版社 2010；346 题 / 134 个知识点 / 33 章；包路径 `books/chinese-art-history/cn-art-brief/book-package.json`
 
 ### 外国美术史（`world-art-history`）
 
-- **《外国美术简史》彩插增订版** — 中央美术学院人文学院美术史系外国美术史教研室 编著，中国青年出版社 2014；54 题 / 40 个知识点 / 8 章；包路径 `books/world-art-history/world-art-brief/book-package.json`
+- **《外国美术简史》彩插增订版** — 中央美术学院人文学院美术史系外国美术史教研室 编著，中国青年出版社 2014；136 题 / 40 个知识点 / 8 章；包路径 `books/world-art-history/world-art-brief/book-package.json`
 
 ## 发布与更新
 
